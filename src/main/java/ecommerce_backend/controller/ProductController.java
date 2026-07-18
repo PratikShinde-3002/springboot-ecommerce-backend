@@ -1,8 +1,7 @@
 package ecommerce_backend.controller;
 
-import java.util.List;
-import jakarta.validation.Valid;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import ecommerce_backend.dto.ProductRequest;
 import ecommerce_backend.model.Product;
 import ecommerce_backend.service.ProductService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/products")
@@ -26,16 +26,14 @@ public class ProductController {
         this.productService = productService;
     }
 
-    
-
-@PostMapping
-public Product saveProduct(@Valid @RequestBody ProductRequest request) {
-    return productService.saveProduct(request);
-}
+    @PostMapping
+    public Product saveProduct(@Valid @RequestBody ProductRequest request) {
+        return productService.saveProduct(request);
+    }
 
     @GetMapping
-    public List<Product> getAllProducts() {
-        return productService.getAllProducts();
+    public Page<Product> getAllProducts(Pageable pageable) {
+        return productService.getAllProducts(pageable);
     }
 
     @GetMapping("/{id}")

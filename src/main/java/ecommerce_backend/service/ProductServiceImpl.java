@@ -1,7 +1,6 @@
-package ecommerce_backend.service;
-
-import java.util.List;
-
+package ecommerce_backend.service; 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import ecommerce_backend.dto.ProductRequest;
@@ -40,10 +39,10 @@ public class ProductServiceImpl implements ProductService {
         return productRepository.save(product);
     }
 
-    @Override
-    public List<Product> getAllProducts() {
-        return productRepository.findAll();
-    }
+   @Override
+public Page<Product> getAllProducts(Pageable pageable) {
+    return productRepository.findAll(pageable);
+}
 
     @Override
     public Product getProductById(Long id) {

@@ -1,14 +1,16 @@
 package ecommerce_backend.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import ecommerce_backend.dto.ProductRequest;
 import ecommerce_backend.model.Product;
-import java.util.List;
 
 public interface ProductService {
 
-   Product saveProduct(ProductRequest request);
+    Product saveProduct(ProductRequest request);
 
-    List<Product> getAllProducts();
+    Page<Product> getAllProducts(Pageable pageable);
 
     Product getProductById(Long id);
 
