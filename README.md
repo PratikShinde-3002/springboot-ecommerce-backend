@@ -115,17 +115,7 @@ mvn spring-boot:run
 
 ✔ MySQL Integration
 
----
 
-## 🚧 Upcoming Features
-
-- Global Exception Handling
-- Swagger / OpenAPI
-- Pagination & Sorting
-- JWT Authentication
-- Spring Security
-- Railway Deployment
-- Docker Support
 
 ---
 
